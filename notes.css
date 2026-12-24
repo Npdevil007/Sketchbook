@@ -1,0 +1,190 @@
+#homeScreen,
+#sketchScreen,
+#noteScreen {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+#homeScreen[hidden],
+#noteScreen[hidden],
+#sketchScreen[hidden],
+#printPage {
+  display: none;
+}
+#homeScreen {
+  overflow: auto;
+  background: radial-gradient(ellipse at top, #236956, #103d35);
+  padding: 24px;
+  color: #f1ffdf;
+}
+.welcome {
+  margin: auto;
+  text-align: center;
+}
+.welcome img {
+  border-radius: 16px;
+}
+.welcome h1 {
+  font: italic bold 40px Georgia;
+  margin: 12px 0 32px;
+  letter-spacing: -1px;
+}
+.destinations {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.destinations button {
+  width: min(76vw, 260px);
+  padding: 28px 22px;
+  text-align: left;
+  display: grid;
+  gap: 7px;
+  border-radius: 20px;
+  background: #cefaac;
+  color: #123f35;
+  transition: transform 0.18s;
+}
+.destinations button + button {
+  background: #fff1cf;
+  color: #604126;
+}
+.destinations button:hover {
+  transform: translateY(-4px);
+}
+.destinations svg {
+  width: 34px;
+  height: 34px;
+  margin-bottom: 14px;
+}
+.destinations b {
+  font-size: 20px;
+}
+.destinations span {
+  font-weight: 400;
+}
+#pdfSave {
+  background: #bcf493;
+  color: #153a30;
+}
+#noteTools,
+#noteInfo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+#noteTools,
+#paper {
+  width: min(94%, 820px);
+  margin: 10px auto;
+}
+#noteTools select {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid #8d9f9299;
+  padding: 8px;
+  border-radius: 8px;
+}
+#noteList {
+  flex: 1;
+  min-width: 0;
+}
+#paper {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  background: white;
+  border-radius: 12px;
+  padding: clamp(14px, 4vw, 36px);
+  box-shadow: 0 3px 15px #12382b12;
+  margin-top: 0;
+}
+#noteName,
+#noteBody {
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  color: inherit;
+  background: none;
+  cursor: text;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+#noteName {
+  font: bold 26px Georgia;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #9aaaa766;
+}
+#noteBody {
+  font: 17px/1.65 system-ui;
+  resize: none;
+  flex: 1;
+  min-height: 0;
+  margin: 14px 0;
+}
+#noteInfo {
+  font-size: 12px;
+  opacity: 0.8;
+}
+[data-theme="dark"] #paper {
+  background: #233135;
+}
+[data-theme="reading"] #paper {
+  background: #fff4da;
+}
+@media (max-width: 510px) {
+  #sketchScreen header strong {
+    display: none;
+  }
+}
+@media (max-height: 510px) {
+  .welcome img {
+    display: none;
+  }
+  .welcome h1 {
+    margin: 0 0 10px;
+  }
+  .destinations button {
+    padding: 16px;
+    width: 40vw;
+  }
+  .destinations b {
+    font-size: 16px;
+  }
+  #noteTools {
+    margin: 2px auto;
+  }
+}
+@page {
+  size: A4;
+  margin: 20mm;
+}
+@media print {
+  html,
+  body {
+    display: block !important;
+    height: auto !important;
+    background: white !important;
+    color: #172527 !important;
+  }
+  body:has(#noteScreen:not([hidden])) > * {
+    display: none !important;
+  }
+  body:has(#noteScreen:not([hidden])) #printPage {
+    display: block !important;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font: 12pt/1.55 system-ui;
+  }
+  #printPage h1 {
+    font: bold 22pt Georgia;
+    color: #163f39;
+    break-after: avoid;
+  }
+}

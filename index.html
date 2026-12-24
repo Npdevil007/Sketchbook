@@ -8,103 +8,175 @@
     rel="manifest"
     href="app.webmanifest"
   /><link rel="apple-touch-icon" href="icon192.png" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css" /><link
+    rel="stylesheet"
+    href="notes.css"
+  />
   <body>
     <div id="launch" role="status" aria-label="Opening Sketchbook">
       <i></i><i></i><i></i>
-      <img src="icon192.png" alt="" width="116" height="116">
+      <img src="icon192.png" alt="" width="116" height="116" />
       <span>Sketchbook</span>
     </div>
-    <header>
-      <strong>Sketchbook</strong
-      ><input
-        id="titleField"
-        aria-label="Drawing name"
-        maxlength="70"
-        value="Untitled 1"
-      /><span id="sync" role="status">Opening…</span
-      ><button id="install" hidden>Install</button
-      ><button id="gallery">Gallery</button><button id="fresh">+ New</button
-      ><button id="save">Save PNG</button>
-      <select id="appearance" aria-label="Display mode">
-        <option value="light">Light</option>
-        <option value="dark">Dark</option>
-        <option value="reading">Reading</option>
-      </select>
-    </header>
-    <section>
-      <nav id="tools"></nav>
-      <aside id="palette"></aside>
-      <input id="ink" type="color" value="#193b36" aria-label="Custom color" />
-      <label
-        ><input
-          type="range"
-          id="widthSlider"
-          max="150"
-          aria-label="Tool size" /><output id="readout"></output
-      ></label>
-      <nav>
-        <button id="undo" title="Undo" aria-label="Undo">
-          <svg viewBox="0 0 24 24">
-            <path d="M9 4 3 10l6 6M3 10h11q7 0 7 9" />
-          </svg></button
-        ><button id="redo" title="Redo" aria-label="Redo">
-          <svg viewBox="0 0 24 24">
-            <path d="m15 4 6 6-6 6m6-6H10q-7 0-7 9" />
-          </svg></button
-        ><button id="wipe">Clear all</button>
-      </nav>
-      <nav>
-        <button data-mode="select">Select</button
-        ><button id="openLayers">Layers</button>
-      </nav>
-    </section>
-    <section id="editBar" hidden>
-      <label><input type="checkbox" id="ratio" checked />Lock ratio</label>
-      <button id="spin">Rotate 90°</button
-      ><button id="styleApply">Apply color & size</button>
-      <button id="toggleFill">Fill</button
-      ><button id="removeItem">Delete</button>
-    </section>
-    <dialog id="layerPanel">
-      <aside>
-        <b>Layers</b><button id="mergeLayers">Merge selected</button
-        ><button id="closeLayers">Done</button>
-      </aside>
-      <p>Tap a name to edit. Check two or more visible layers to merge.</p>
-      <div id="layerRows"></div>
-    </dialog>
-    <main id="stage">
-      <canvas
-        id="board"
-        width="1600"
-        height="900"
-        aria-label="Drawing area"
-      ></canvas>
-      <canvas id="handles" aria-hidden="true"></canvas>
-    </main>
-    <footer><span id="hint"></span><span id="dims"></span></footer>
-    <dialog id="library">
-      <aside>
-        <b>My drawings</b><button id="create">+ New</button
-        ><button id="closeGallery">Close</button>
-      </aside>
-      <div id="cards"></div>
-    </dialog>
-    <dialog id="editor">
-      <form id="entry">
-        <b>Add text</b>
+    <div id="homeScreen">
+      <div class="welcome">
+        <img src="icon192.png" alt="" width="66" height="66" />
+        <h1>Sketchbook</h1>
+        <div class="destinations">
+          <button id="goSketch">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M4 16 16 4Q18 2 20 4T20 8L8 20 3 21Z M14 6L18 10 M13 20H21"
+              />
+            </svg>
+            <b>Sketch / Roughbook</b><span>Draw and export PNG</span>
+          </button>
+          <button id="goNotes">
+            <svg viewBox="0 0 24 24">
+              <path d="M5 3H15L20 8V21H5Z M15 3V8H20 M9 12H16 M9 16H14" />
+            </svg>
+            <b>Notes</b><span>Write and export PDF</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div id="noteScreen" hidden>
+      <header>
+        <button class="returnHome">‹ Home</button><strong>Notes</strong>
+        <button id="newNote">+ New</button
+        ><button id="pdfSave">Save PDF</button>
+      </header>
+      <div id="noteTools">
+        <select id="noteList" aria-label="Open note"></select>
+        <button id="deleteNote">Delete</button>
+        <select id="noteTheme" aria-label="Notes display mode">
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+          <option value="reading">Reading</option>
+        </select>
+      </div>
+      <div id="paper">
+        <input
+          id="noteName"
+          placeholder="Untitled note"
+          aria-label="Note title"
+          maxlength="100"
+          dir="auto"
+        />
         <textarea
-          rows="3"
-          id="words"
-          aria-label="Text"
-          placeholder="Type your text here"
-          autofocus
+          id="noteBody"
+          placeholder="Start writing…"
+          aria-label="Note text"
+          dir="auto"
         ></textarea>
-        <button type="button" id="cancelText">Cancel</button>
-        <button id="place">Place text</button>
-      </form>
-    </dialog>
+        <div id="noteInfo">
+          <span id="noteStatus" role="status"></span
+          ><span id="wordCount"></span>
+        </div>
+      </div>
+    </div>
+    <div id="printPage">
+      <h1 dir="auto"></h1>
+      <div dir="auto"></div>
+    </div>
+    <div id="sketchScreen" hidden>
+      <header>
+        <button class="returnHome">‹ Home</button>
+        <strong>Sketchbook</strong
+        ><input
+          id="titleField"
+          aria-label="Drawing name"
+          maxlength="70"
+          value="Untitled 1"
+        /><span id="sync" role="status">Opening…</span
+        ><button id="install" hidden>Install</button
+        ><button id="gallery">Gallery</button><button id="fresh">+ New</button
+        ><button id="save">Save PNG</button>
+        <select id="appearance" aria-label="Display mode">
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+          <option value="reading">Reading</option>
+        </select>
+      </header>
+      <section>
+        <nav id="tools"></nav>
+        <aside id="palette"></aside>
+        <input
+          id="ink"
+          type="color"
+          value="#193b36"
+          aria-label="Custom color"
+        />
+        <label
+          ><input
+            type="range"
+            id="widthSlider"
+            max="150"
+            aria-label="Tool size" /><output id="readout"></output
+        ></label>
+        <nav>
+          <button id="undo" title="Undo" aria-label="Undo">
+            <svg viewBox="0 0 24 24">
+              <path d="M9 4 3 10l6 6M3 10h11q7 0 7 9" />
+            </svg></button
+          ><button id="redo" title="Redo" aria-label="Redo">
+            <svg viewBox="0 0 24 24">
+              <path d="m15 4 6 6-6 6m6-6H10q-7 0-7 9" />
+            </svg></button
+          ><button id="wipe">Clear all</button>
+        </nav>
+        <nav>
+          <button data-mode="select">Select</button
+          ><button id="openLayers">Layers</button>
+        </nav>
+      </section>
+      <section id="editBar" hidden>
+        <label><input type="checkbox" id="ratio" checked />Lock ratio</label>
+        <button id="spin">Rotate 90°</button
+        ><button id="styleApply">Apply color & size</button>
+        <button id="toggleFill">Fill</button
+        ><button id="removeItem">Delete</button>
+      </section>
+      <dialog id="layerPanel">
+        <aside>
+          <b>Layers</b><button id="mergeLayers">Merge selected</button
+          ><button id="closeLayers">Done</button>
+        </aside>
+        <p>Tap a name to edit. Check two or more visible layers to merge.</p>
+        <div id="layerRows"></div>
+      </dialog>
+      <main id="stage">
+        <canvas
+          id="board"
+          width="1600"
+          height="900"
+          aria-label="Drawing area"
+        ></canvas>
+        <canvas id="handles" aria-hidden="true"></canvas>
+      </main>
+      <footer><span id="hint"></span><span id="dims"></span></footer>
+      <dialog id="library">
+        <aside>
+          <b>My drawings</b><button id="create">+ New</button
+          ><button id="closeGallery">Close</button>
+        </aside>
+        <div id="cards"></div>
+      </dialog>
+      <dialog id="editor">
+        <form id="entry">
+          <b>Add text</b>
+          <textarea
+            rows="3"
+            id="words"
+            aria-label="Text"
+            placeholder="Type your text here"
+            autofocus
+          ></textarea>
+          <button type="button" id="cancelText">Cancel</button>
+          <button id="place">Place text</button>
+        </form>
+      </dialog>
+    </div>
     <script src="tools.js"></script>
     <dialog id="picker">
       <aside>
@@ -118,5 +190,6 @@
     <script src="drawing.js"></script>
     <script src="layers.js"></script>
     <script src="library.js"></script>
+    <script src="notes.js"></script>
   </body>
 </html>

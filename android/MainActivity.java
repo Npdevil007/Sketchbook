@@ -15,7 +15,7 @@ public class MainActivity extends Activity {
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
-        pending = new File(getCacheDir(), "export.png");
+        pending = new File(getCacheDir(), "pending-export");
         web = new WebView(this);
         web.setBackgroundColor(0xff163f39);
         WebSettings settings = web.getSettings();
@@ -65,7 +65,22 @@ public class MainActivity extends Activity {
         runOnUiThread(() -> Toast.makeText(this, text, Toast.LENGTH_SHORT).show());
     }
 
+    @Override public void onBackPressed() {
+        web.evaluateJavascript("typeof goHome === 'function' && goHome()", value -> {
+            if (!"true".equals(value)) finish();
+        });
+    }
+
     public class Exporter {
+        @JavascriptInterface public void savePdf(String title, String body) {
+            try {
+                NotePdf.write(pending, title, body);
+                chooseFile(title.replace('/', '-') + ".pdf", "application/pdf");
+            } catch (Exception e) {
+                message("Could not prepare PDF");
+            }
+        }
+
         @JavascriptInterface public void save(String name, String data) {
             try (OutputStream out = new FileOutputStream(pending)) {
                 out.write(Base64.decode(data, Base64.DEFAULT));
@@ -73,9 +88,13 @@ public class MainActivity extends Activity {
                 message("Could not prepare PNG");
                 return;
             }
+            chooseFile(name, "image/png");
+        }
+
+        private void chooseFile(String name, String mime) {
             runOnUiThread(() -> {
                 Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT)
-                    .addCategory(Intent.CATEGORY_OPENABLE).setType("image/png")
+                    .addCategory(Intent.CATEGORY_OPENABLE).setType(mime)
                     .putExtra(Intent.EXTRA_TITLE, name);
                 try { startActivityForResult(intent, 1); }
                 catch (android.content.ActivityNotFoundException e) { message("No document picker found"); }
@@ -97,10 +116,10 @@ public class MainActivity extends Activity {
                 int read;
                 while ((read = in.read(buffer)) != -1) out.write(buffer, 0, read);
             } catch (Exception e) {
-                message("Could not save PNG");
+                message("Could not save file");
                 return;
             } finally { pending.delete(); }
-            message("PNG saved");
+            message("File saved");
         }).start();
     }
 }

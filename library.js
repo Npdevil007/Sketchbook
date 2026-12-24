@@ -1,6 +1,7 @@
 let db, current, installPrompt;
 const drawings = new Map();
 function fit() {
+  if(sketchScreen.hidden) return;
   const scale = Math.min(
     stage.clientWidth / board.width,
     stage.clientHeight / board.height,

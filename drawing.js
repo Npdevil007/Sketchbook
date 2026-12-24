@@ -114,7 +114,7 @@ wipe.onclick = () => {
   if (!stroke) commit({ mode: "clear", color: "white" });
 };
 document.onkeydown = (e) => {
-  if (appearance.value === "reading") return;
+  if (sketchScreen.hidden || appearance.value === "reading") return;
   if (
     layerPanel.open ||
     picker.open ||

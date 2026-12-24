@@ -4,6 +4,10 @@ Sketchbook is an offline drawing app for Android and the web. Sketch freehand, a
 
 Use a finger, stylus or mouse. Choose **Light** or **Dark** to draw, or switch to **Reading** for a warm, read-only view.
 
+## Choose a workspace
+
+After launch, open **Sketch / Roughbook** for drawings and PNG export, or **Notes** for plain text. Tap **Home** to switch. Notes save locally as you type. Use **+ New** to start another note and the dropdown to reopen one. **Save PDF** opens the Android file picker. In a browser, choose Save as PDF in the print dialog. Export notes before clearing app or site data.
+
 ## Install on Android
 
 [Download latest Sketchbook APK](https://github.com/Npdevil007/Sketchbook/raw/refs/heads/main/downloads/Sketchbook.apk). Open the downloaded APK and tap Install. Android may ask you to allow installation from that browser or file manager. You can turn that permission off again afterward.
@@ -46,6 +50,7 @@ Run `android/build.sh` from Linux with Java 17+, zip, Android SDK platform 35 an
 
 Each edit gets a new patch version, Android version code, archived APK and matching Git tag. The build script refuses to overwrite archived installers. Sketchbook.apk points to the latest build.
 
+- [V1.0.5](downloads/Sketchbook-V1.0.5.apk) adds the Sketch / Roughbook and Notes home screen, local text notes and PDF export.
 - [V1.0.4](downloads/Sketchbook-V1.0.4.apk) introduces a green launch screen with a bouncing Sketchbook logo and fading waves. The animation respects reduced motion settings.
 - [V1.0.3](downloads/Sketchbook-V1.0.3.apk) adds object selection, transforms and layers.
 - [V1.0.2](downloads/Sketchbook-V1.0.2.apk) adds Light, Dark and Reading in the header. Reading hides the tools and locks drawing on warm paper. Choose Light or Dark to edit. Display filters affect previews only. PNGs use the original colors and white background.
