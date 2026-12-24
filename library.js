@@ -144,3 +144,19 @@ install.onclick = async () => {
 };
 if (!window.SketchAndroid && "serviceWorker" in navigator && location.protocol !== "file:")
   navigator.serviceWorker.register("./sw.js");
+
+// Display filters never change the stored drawing or exported pixels.
+function setAppearance(value) {
+  const theme = ["light", "dark", "reading"].includes(value) ? value : "light";
+  document.documentElement.dataset.theme = theme;
+  appearance.value = theme;
+  document.querySelector('meta[name="theme-color"]').content =
+    {light:"#163f39",dark:"#0d1719",reading:"#52402c"}[theme];
+  titleField.readOnly = theme === "reading";
+  fresh.hidden = create.hidden = theme === "reading";
+  try { localStorage.setItem("sketchbook-theme",theme); } catch {}
+}
+appearance.onchange = () => setAppearance(appearance.value);
+let initialTheme = "light";
+try { initialTheme = localStorage.getItem("sketchbook-theme"); } catch {}
+setAppearance(initialTheme);

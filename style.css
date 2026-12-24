@@ -286,3 +286,37 @@ article button:last-child {
   padding: 14px;
   max-height: 92dvh;
 }
+
+#appearance {
+  color: white;
+  background: #ffffff14;
+  border: 1px solid #ffffff55;
+  border-radius: 8px;
+  font: inherit;
+  padding: 7px;
+  cursor: pointer;
+}
+#appearance option { color: #193b36; background: white }
+@media (max-width: 760px) {
+  #appearance {order:7; padding:4px; font-size:13px}
+  #titleField {width:37%}
+}
+[data-theme=dark] {color-scheme:dark}
+[data-theme=dark] body {background:#101a1d;color:#e4f1ec}
+[data-theme=dark] header {background:#0d1719}
+[data-theme=dark] :is(section,dialog) {background:#243335}
+[data-theme=dark] footer {color:#a9cfc2}
+[data-theme=dark] :is(#wipe,article button:last-child) {color:#ffada1}
+[data-theme=dark] #palette button {border:1px solid #fff7}
+[data-theme=dark] #palette .chosen {outline-color:#cbf4e8}
+[data-theme=dark] :is(#board,article img) {
+  filter:invert(1) hue-rotate(180deg) contrast(.8);
+}
+[data-theme=reading] body {background:#e1d4b9;color:#4b3524}
+[data-theme=reading] header {background:#52402c}
+[data-theme=reading] dialog {background:#fff4da}
+[data-theme=reading] :is(section,article button:last-child,footer #hint) {display:none}
+[data-theme=reading] :is(#board,article img) {filter:sepia(.32) brightness(.96)}
+[data-theme=reading] #board {pointer-events:none}
+[data-theme=reading] footer::before {content:"Read only · Choose Light or Dark to edit"}
+[data-theme=reading] footer {color:#52402c;display:flex}

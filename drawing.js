@@ -110,6 +110,7 @@ wipe.onclick = () => {
   if (!stroke) commit({ mode: "clear", color: "white" });
 };
 document.onkeydown = (e) => {
+  if (appearance.value === "reading") return;
   if (
     library.open ||
     e.target === titleField ||
@@ -131,7 +132,7 @@ function point(e) {
   ];
 }
 board.onpointerdown = (e) => {
-  if (!current || stroke || e.button !== 0) return;
+  if (appearance.value === "reading" || !current || stroke || e.button !== 0) return;
   const a = {
     mode,
     size: sizes[mode],
