@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>Sketchbook</title>
+  <meta name="theme-color" content="#163f39" /><link
+    rel="manifest"
+    href="app.webmanifest"
+  /><link rel="apple-touch-icon" href="icon192.png" />
+  <link rel="stylesheet" href="style.css" />
+  <body>
+    <header>
+      <strong>Sketchbook</strong
+      ><input
+        id="titleField"
+        aria-label="Drawing name"
+        maxlength="70"
+        value="Untitled 1"
+      /><span id="sync" role="status">Opening…</span
+      ><button id="install" hidden>Install</button
+      ><button id="gallery">Gallery</button><button id="fresh">+ New</button
+      ><button id="save">Save PNG</button>
+    </header>
+    <section>
+      <nav id="tools"></nav>
+      <aside id="palette"></aside>
+      <input id="ink" type="color" value="#193b36" aria-label="Custom color" />
+      <label
+        ><input
+          type="range"
+          id="widthSlider"
+          max="150"
+          aria-label="Tool size" /><output id="readout"></output
+      ></label>
+      <nav>
+        <button id="undo" title="Undo" aria-label="Undo">
+          <svg viewBox="0 0 24 24">
+            <path d="M9 4 3 10l6 6M3 10h11q7 0 7 9" />
+          </svg></button
+        ><button id="redo" title="Redo" aria-label="Redo">
+          <svg viewBox="0 0 24 24">
+            <path d="m15 4 6 6-6 6m6-6H10q-7 0-7 9" />
+          </svg></button
+        ><button id="wipe">Clear all</button>
+      </nav>
+    </section>
+    <main id="stage">
+      <canvas
+        id="board"
+        width="1600"
+        height="900"
+        aria-label="Drawing area"
+      ></canvas>
+    </main>
+    <footer><span id="hint"></span><span id="dims"></span></footer>
+    <dialog id="library">
+      <aside>
+        <b>My drawings</b><button id="create">+ New</button
+        ><button id="closeGallery">Close</button>
+      </aside>
+      <div id="cards"></div>
+    </dialog>
+    <dialog id="editor">
+      <form id="entry">
+        <b>Add text</b>
+        <textarea
+          rows="3"
+          id="words"
+          aria-label="Text"
+          placeholder="Type your text here"
+          autofocus
+        ></textarea>
+        <button type="button" id="cancelText">Cancel</button>
+        <button id="place">Place text</button>
+      </form>
+    </dialog>
+    <script src="tools.js"></script>
+    <script src="drawing.js"></script>
+    <script src="library.js"></script>
+  </body>
+</html>
