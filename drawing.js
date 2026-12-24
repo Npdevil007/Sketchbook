@@ -5,6 +5,9 @@ const ctx = board.getContext("2d"),
 let mode, stroke, anchor;
 function select(tool) {
   mode = tool;
+  if (tool !== "select") selectedId = null;
+  editBar.hidden = tool !== "select";
+  updateHandles();
   if (picker.open) picker.close();
   shapeButton.setAttribute("aria-pressed", Boolean(shapes[mode]));
   shapeButton.textContent = (shapes[mode]?.[0] || "Shapes") + " ▾";
@@ -18,6 +21,7 @@ function select(tool) {
   board.style.cursor = mode === "text" ? "text" : "crosshair";
   hint.textContent =
     {
+      select: "Drag to move • Corners resize • Round handle rotates",
       line: "Drag to draw a line.",
       box: "Drag to draw a rectangle.",
       oval: "Drag to draw an ellipse.",
@@ -81,7 +85,7 @@ function paint(a) {
 function refresh() {
   ctx.fillStyle = "white";
   ctx.fillRect(0, 0, board.width, board.height);
-  for (const a of past) paint(a);
+  rebuildLayers();
   undo.disabled = !past.length;
   redo.disabled = !future.length;
   wipe.disabled = !past.length || past.at(-1).mode === "clear";
@@ -112,6 +116,8 @@ wipe.onclick = () => {
 document.onkeydown = (e) => {
   if (appearance.value === "reading") return;
   if (
+    layerPanel.open ||
+    picker.open ||
     library.open ||
     e.target === titleField ||
     editor.open ||
@@ -132,7 +138,9 @@ function point(e) {
   ];
 }
 board.onpointerdown = (e) => {
-  if (appearance.value === "reading" || !current || stroke || e.button !== 0) return;
+  if (appearance.value === "reading" || !current || stroke || e.button !== 0)
+    return;
+  if (mode === "select") return beginTransform(e);
   const a = {
     mode,
     size: sizes[mode],
@@ -156,6 +164,7 @@ board.onpointerdown = (e) => {
 };
 board.onpointermove = (e) => {
   if (stroke?.id !== e.pointerId) return;
+  if (stroke.edit) return previewTransform(e);
   const p = point(e);
   if (stroke.mode === "line" || shapes[stroke.mode]) {
     stroke.points[1] = p;
@@ -167,6 +176,7 @@ board.onpointermove = (e) => {
   stroke.points.push(p);
 };
 board.onlostpointercapture = (e) => {
+  if (stroke?.edit && stroke.id === e.pointerId) return finishTransform();
   if (stroke?.id !== e.pointerId) return;
   if (
     shapes[stroke.mode] &&

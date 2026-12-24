@@ -4,7 +4,7 @@ cd "$(dirname "$0")/.."
 : "${ANDROID_JAR:?}" "${BUILD_TOOLS:?}" "${KEYSTORE:?}" "${KS_PASS:?}"
 work=$(mktemp -d)
 mkdir -p "$work"/{classes,assets,res/drawable-nodpi}
-cp index.html style.css drawing.js library.js tools.js shapes.js icon*.png app.webmanifest "$work/assets/"
+cp index.html style.css drawing.js library.js tools.js shapes.js layers.js icon*.png app.webmanifest "$work/assets/"
 cp icon192.png "$work/res/drawable-nodpi/icon.png"
 if [ -n "${ECJ:-}" ]; then
   java -jar "$ECJ" -1.8 -proc:none -classpath "$ANDROID_JAR" -d "$work/classes" android/MainActivity.java

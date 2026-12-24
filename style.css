@@ -296,27 +296,137 @@ article button:last-child {
   padding: 7px;
   cursor: pointer;
 }
-#appearance option { color: #193b36; background: white }
+#appearance option {
+  color: #193b36;
+  background: white;
+}
 @media (max-width: 760px) {
-  #appearance {order:7; padding:4px; font-size:13px}
-  #titleField {width:37%}
+  #appearance {
+    order: 7;
+    padding: 4px;
+    font-size: 13px;
+  }
+  #titleField {
+    width: 37%;
+  }
 }
-[data-theme=dark] {color-scheme:dark}
-[data-theme=dark] body {background:#101a1d;color:#e4f1ec}
-[data-theme=dark] header {background:#0d1719}
-[data-theme=dark] :is(section,dialog) {background:#243335}
-[data-theme=dark] footer {color:#a9cfc2}
-[data-theme=dark] :is(#wipe,article button:last-child) {color:#ffada1}
-[data-theme=dark] #palette button {border:1px solid #fff7}
-[data-theme=dark] #palette .chosen {outline-color:#cbf4e8}
-[data-theme=dark] :is(#board,article img) {
-  filter:invert(1) hue-rotate(180deg) contrast(.8);
+[data-theme="dark"] {
+  color-scheme: dark;
 }
-[data-theme=reading] body {background:#e1d4b9;color:#4b3524}
-[data-theme=reading] header {background:#52402c}
-[data-theme=reading] dialog {background:#fff4da}
-[data-theme=reading] :is(section,article button:last-child,footer #hint) {display:none}
-[data-theme=reading] :is(#board,article img) {filter:sepia(.32) brightness(.96)}
-[data-theme=reading] #board {pointer-events:none}
-[data-theme=reading] footer::before {content:"Read only · Choose Light or Dark to edit"}
-[data-theme=reading] footer {color:#52402c;display:flex}
+[data-theme="dark"] body {
+  background: #101a1d;
+  color: #e4f1ec;
+}
+[data-theme="dark"] header {
+  background: #0d1719;
+}
+[data-theme="dark"] :is(section, dialog) {
+  background: #243335;
+}
+[data-theme="dark"] footer {
+  color: #a9cfc2;
+}
+[data-theme="dark"] :is(#wipe, article button:last-child) {
+  color: #ffada1;
+}
+[data-theme="dark"] #palette button {
+  border: 1px solid #fff7;
+}
+[data-theme="dark"] #palette .chosen {
+  outline-color: #cbf4e8;
+}
+[data-theme="dark"] :is(#board, article img) {
+  filter: invert(1) hue-rotate(180deg) contrast(0.8);
+}
+[data-theme="reading"] body {
+  background: #e1d4b9;
+  color: #4b3524;
+}
+[data-theme="reading"] header {
+  background: #52402c;
+}
+[data-theme="reading"] dialog {
+  background: #fff4da;
+}
+[data-theme="reading"] :is(section, article button:last-child, footer #hint) {
+  display: none;
+}
+[data-theme="reading"] :is(#board, article img) {
+  filter: sepia(0.32) brightness(0.96);
+}
+[data-theme="reading"] #board {
+  pointer-events: none;
+}
+[data-theme="reading"] footer::before {
+  content: "Read only · Choose Light or Dark to edit";
+}
+[data-theme="reading"] footer {
+  color: #52402c;
+  display: flex;
+}
+#stage {
+  position: relative;
+}
+#handles {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  margin: auto;
+}
+#editBar[hidden],
+[data-theme="reading"] #handles {
+  display: none;
+}
+#editBar {
+  border-top: 1px solid #829a9044;
+  padding: 2px;
+  gap: 3px;
+  font-size: 12px;
+}
+#editBar button {
+  padding: 7px;
+}
+#ratio,
+.layerRow input {
+  accent-color: #196b59;
+  width: 18px;
+  height: 18px;
+}
+#layerPanel {
+  padding: 14px;
+}
+#layerPanel aside {
+  justify-content: space-between;
+  gap: 2px;
+}
+#layerPanel p {
+  font-size: 13px;
+}
+#layerRows {
+  max-height: 55dvh;
+  overflow: auto;
+}
+.layerRow {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  border-top: 1px solid #8caba755;
+  padding: 5px 0;
+}
+.layerRow button {
+  padding: 9px;
+  font-size: 13px;
+}
+.layerName {
+  flex: 1;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#mergeLayers:enabled {
+  background: #196b59;
+  color: white;
+}
+#removeItem {
+  color: #cc5348;
+}

@@ -46,6 +46,15 @@ Run `android/build.sh` from Linux with Java 17+, zip, Android SDK platform 35 an
 
 Each edit gets a new patch version, Android version code, archived APK and matching Git tag. The build script refuses to overwrite archived installers. Sketchbook.apk points to the latest build.
 
+- [V1.0.3](downloads/Sketchbook-V1.0.3.apk) adds object selection, transforms and layers.
 - [V1.0.2](downloads/Sketchbook-V1.0.2.apk) adds Light, Dark and Reading in the header. Reading hides the tools and locks drawing on warm paper. Choose Light or Dark to edit. Display filters affect previews only. PNGs use the original colors and white background.
 - [V1.0.1](downloads/Sketchbook-V1.0.1.apk) adds 18 shapes. Open Shapes, choose outline or solid fill, pick a shape and drag diagonally. Circles and squares use the shorter side of the drag.
 - [V1.0.0](downloads/Sketchbook-V1.0.0.apk) is the original Android 1.0 release.
+
+## Edit objects and layers
+
+Choose **Select** and tap a shape, or open **Layers** and tap its name. Drag the selection to move it, a square corner to resize, or the gold handle to rotate. Turn **Lock ratio** off for free resizing. Use **Rotate 90°** for a quarter turn. For a shape, choose a color and stroke size, then tap **Apply color & size**. **Fill** switches the shape between outline and solid.
+
+Each shape, line, text entry, pen stroke and eraser mark has its own layer. Eraser marks are white strokes and stay in place when you move the objects below them. The top row paints last. Use the arrows to reorder layers or **Hide** to temporarily remove one from view and exports.
+
+Check at least two visible layers and tap **Merge selected**. The merged layer takes the highest selected position and transforms as a single object. Use **Undo** to reverse the merge. Selection frames and handles are excluded from PNGs.

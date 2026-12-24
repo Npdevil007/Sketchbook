@@ -21,7 +21,11 @@
       ><button id="install" hidden>Install</button
       ><button id="gallery">Gallery</button><button id="fresh">+ New</button
       ><button id="save">Save PNG</button>
-      <select id="appearance" aria-label="Display mode"><option value="light">Light</option><option value="dark">Dark</option><option value="reading">Reading</option></select>
+      <select id="appearance" aria-label="Display mode">
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="reading">Reading</option>
+      </select>
     </header>
     <section>
       <nav id="tools"></nav>
@@ -45,7 +49,26 @@
           </svg></button
         ><button id="wipe">Clear all</button>
       </nav>
+      <nav>
+        <button data-mode="select">Select</button
+        ><button id="openLayers">Layers</button>
+      </nav>
     </section>
+    <section id="editBar" hidden>
+      <label><input type="checkbox" id="ratio" checked />Lock ratio</label>
+      <button id="spin">Rotate 90°</button
+      ><button id="styleApply">Apply color & size</button>
+      <button id="toggleFill">Fill</button
+      ><button id="removeItem">Delete</button>
+    </section>
+    <dialog id="layerPanel">
+      <aside>
+        <b>Layers</b><button id="mergeLayers">Merge selected</button
+        ><button id="closeLayers">Done</button>
+      </aside>
+      <p>Tap a name to edit. Check two or more visible layers to merge.</p>
+      <div id="layerRows"></div>
+    </dialog>
     <main id="stage">
       <canvas
         id="board"
@@ -53,6 +76,7 @@
         height="900"
         aria-label="Drawing area"
       ></canvas>
+      <canvas id="handles" aria-hidden="true"></canvas>
     </main>
     <footer><span id="hint"></span><span id="dims"></span></footer>
     <dialog id="library">
@@ -87,6 +111,7 @@
     </dialog>
     <script src="shapes.js"></script>
     <script src="drawing.js"></script>
+    <script src="layers.js"></script>
     <script src="library.js"></script>
   </body>
 </html>
