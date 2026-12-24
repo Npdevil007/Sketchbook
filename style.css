@@ -430,3 +430,49 @@ article button:last-child {
 #removeItem {
   color: #cc5348;
 }
+
+#launch {
+  position:fixed; inset:0; z-index:100; overflow:hidden;
+  display:grid; place-items:center;
+  background:radial-gradient(circle at center,#287359,#165541 50%,#163f39);
+  transition:opacity .28s ease;
+}
+#launch.ready {opacity:0;pointer-events:none}
+#launch > * {grid-area:1/1}
+#launch img {
+  border-radius:28px;box-shadow:0 12px 32px #00271f50;
+  animation:pop .76s both;
+}
+#launch span {
+  font:italic bold 36px Georgia, serif;
+  letter-spacing:-1px;color:#f1ffdf;position:relative;top:94px;
+  animation:reveal .48s .32s both;
+}
+#launch i {
+  width:128px;height:128px;border-radius:50%;
+  border:1px solid #ceffb5;box-shadow:0 0 12px #ceffb544 inset;
+  animation:ripple 1.06s .16s both;
+}
+#launch i:nth-child(2){animation-delay:.32s}
+#launch i:nth-child(3){animation-delay:.48s}
+@keyframes pop {
+  0% {opacity:0;transform:scale(.25) translateY(35px)}
+  44% {opacity:1;transform:scale(1.16) translateY(-7px)}
+  68% {transform:scale(.94) translateY(3px)}
+  85% {transform:scale(1.03)}
+  100% {transform:scale(1)}
+}
+@keyframes reveal {
+  from {opacity:0;transform:translateY(12px)}
+  to {opacity:1;transform:translateY(0)}
+}
+@keyframes ripple {
+  0% {opacity:0;transform:scale(.72)}
+  24% {opacity:.28}
+  100% {opacity:0;transform:scale(4.6)}
+}
+@media(prefers-reduced-motion:reduce){
+  #launch{transition:none}
+  #launch > *{animation:none}
+  #launch i{display:none}
+}

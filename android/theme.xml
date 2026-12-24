@@ -1,0 +1,7 @@
+<resources>
+    <style name="SketchTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#163f39</item>
+        <item name="android:statusBarColor">#163f39</item>
+        <item name="android:navigationBarColor">#163f39</item>
+    </style>
+</resources>

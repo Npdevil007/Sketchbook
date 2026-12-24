@@ -46,6 +46,7 @@ Run `android/build.sh` from Linux with Java 17+, zip, Android SDK platform 35 an
 
 Each edit gets a new patch version, Android version code, archived APK and matching Git tag. The build script refuses to overwrite archived installers. Sketchbook.apk points to the latest build.
 
+- [V1.0.4](downloads/Sketchbook-V1.0.4.apk) introduces a green launch screen with a bouncing Sketchbook logo and fading waves. The animation respects reduced motion settings.
 - [V1.0.3](downloads/Sketchbook-V1.0.3.apk) adds object selection, transforms and layers.
 - [V1.0.2](downloads/Sketchbook-V1.0.2.apk) adds Light, Dark and Reading in the header. Reading hides the tools and locks drawing on warm paper. Choose Light or Dark to edit. Display filters affect previews only. PNGs use the original colors and white background.
 - [V1.0.1](downloads/Sketchbook-V1.0.1.apk) adds 18 shapes. Open Shapes, choose outline or solid fill, pick a shape and drag diagonally. Circles and squares use the shorter side of the drag.

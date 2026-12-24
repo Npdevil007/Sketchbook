@@ -117,6 +117,12 @@ function start(rows) {
   if (rows.length) loadPage(rows.sort((a, b) => b.modified - a.modified)[0]);
   else newPage();
   fresh.disabled = gallery.disabled = titleField.disabled = false;
+  const splash = document.getElementById("launch");
+  const duration = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1500;
+  setTimeout(() => {
+    splash.classList.add("ready");
+    setTimeout(() => splash.remove(), 300);
+  }, Math.max(0, duration - performance.now()));
 }
 fresh.disabled = gallery.disabled = titleField.disabled = true;
 function fallback() {

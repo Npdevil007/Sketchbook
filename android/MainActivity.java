@@ -17,6 +17,7 @@ public class MainActivity extends Activity {
         super.onCreate(state);
         pending = new File(getCacheDir(), "export.png");
         web = new WebView(this);
+        web.setBackgroundColor(0xff163f39);
         WebSettings settings = web.getSettings();
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);

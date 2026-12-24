@@ -5,6 +5,8 @@ cd "$(dirname "$0")/.."
 work=$(mktemp -d)
 mkdir -p "$work"/{classes,assets,res/drawable-nodpi}
 cp index.html style.css drawing.js library.js tools.js shapes.js layers.js icon*.png app.webmanifest "$work/assets/"
+mkdir -p "$work/res/values"
+cp android/theme.xml "$work/res/values/"
 cp icon192.png "$work/res/drawable-nodpi/icon.png"
 if [ -n "${ECJ:-}" ]; then
   java -jar "$ECJ" -1.8 -proc:none -classpath "$ANDROID_JAR" -d "$work/classes" android/MainActivity.java
