@@ -191,5 +191,6 @@ save.onclick = () => {
   const a = document.createElement("a");
   a.download = (titleField.value.trim() || "sketch") + ".png";
   a.href = board.toDataURL();
+  if (window.SketchAndroid) return window.SketchAndroid.save(a.download, a.href.split(",")[1]);
   a.click();
 };

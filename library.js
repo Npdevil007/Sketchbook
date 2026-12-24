@@ -142,5 +142,5 @@ install.onclick = async () => {
   await installPrompt.prompt();
   install.hidden = true;
 };
-if ("serviceWorker" in navigator && location.protocol !== "file:")
+if (!window.SketchAndroid && "serviceWorker" in navigator && location.protocol !== "file:")
   navigator.serviceWorker.register("./sw.js");
