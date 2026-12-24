@@ -1,21 +1,18 @@
 # Sketchbook
 
+Sketchbook is an offline drawing app for Android and the web. Sketch freehand, add text and 18 shapes, and export your work as PNG. Your drawings and edit history save automatically to a local gallery.
+
+Use a finger, stylus or mouse. Choose **Light** or **Dark** to draw, or switch to **Reading** for a warm, read-only view.
+
 ## Install on Android
 
-[Download latest Sketchbook APK](https://github.com/Npdevil007/Sketchbook/raw/refs/heads/main/downloads/Sketchbook.apk) while signed into GitHub with repository access. Open the downloaded APK and tap Install. Android may ask you to allow installation from that browser or file manager. You can turn that permission off again afterward.
+[Download latest Sketchbook APK](https://github.com/Npdevil007/Sketchbook/raw/refs/heads/main/downloads/Sketchbook.apk). Open the downloaded APK and tap Install. Android may ask you to allow installation from that browser or file manager. You can turn that permission off again afterward.
 
 Requires Android 8 or later with an up-to-date Android System WebView. The app bundles the editor locally and requests no internet or storage permissions. Save PNG opens the Android document picker. App drawings are stored separately from browser drawings. Export your images before uninstalling or clearing app data.
 
-### Android builds
+## Run the web app
 
-Run `android/build.sh` from Linux with Java 17+, zip, Android SDK platform 35 and Build Tools 35. Set ANDROID_JAR to the platform android.jar, BUILD_TOOLS to the build tools directory, KEYSTORE to your private single-key signing store and KS_PASS to its password. Optionally set ECJ to an Eclipse compiler jar instead of using javac. Keep signing credentials outside Git. To ship an update, increment both versionName and versionCode in android/AndroidManifest.xml and use the original signing key. Check the APK with `sha256sum -c downloads/Sketchbook.apk.sha256`.
-
-
-A standalone drawing app for touch, mouse and stylus. No account, build step or external dependencies are required.
-
-## Open or install
-
-Extract the ZIP and open index.html in a browser for basic drawing. Keep all the files together.
+Choose **Code → Download ZIP** on GitHub. Extract the ZIP and open index.html in a browser for basic drawing. Keep all the files together.
 
 For installation and offline caching, run the following from this folder on your computer.
 
@@ -34,12 +31,16 @@ Drawings and edit history stay in IndexedDB in this browser profile at this addr
 ## Project files
 
 - index.html and style.css provide the responsive workspace.
-- tools.js defines icons and colors.
+- `tools.js` defines icons and colors. `shapes.js` defines the shape picker and outlines.
 - drawing.js handles input, rendering, history and export.
 - library.js manages pages, local storage and installation.
 - app.webmanifest, icons and sw.js enable installation and offline use.
 
 When updating cached assets, change the cache version in sw.js.
+
+### Android builds
+
+Run `android/build.sh` from Linux with Java 17+, zip, Android SDK platform 35 and Build Tools 35. Set ANDROID_JAR to the platform android.jar, BUILD_TOOLS to the build tools directory, KEYSTORE to your private single-key signing store and KS_PASS to its password. Optionally set ECJ to an Eclipse compiler jar instead of using javac. Keep signing credentials outside Git. To ship an update, increment both versionName and versionCode in android/AndroidManifest.xml and use the original signing key. Check the APK with `sha256sum -c downloads/Sketchbook.apk.sha256`.
 
 ## Versions
 
