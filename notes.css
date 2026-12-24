@@ -188,3 +188,39 @@
     break-after: avoid;
   }
 }
+@font-face {
+  font-family: Kalam;
+  src: url("fonts/Kalam.ttf") format("truetype");
+  font-display: swap;
+}
+.destinations svg {
+  width: 66px;
+  height: 60px;
+  stroke-width: 2.7;
+  margin-bottom: 6px;
+}
+#noteFont {
+  font: 14px system-ui;
+  padding: 8px;
+  color: inherit;
+  background: transparent;
+  border: 1px solid #8d9f9299;
+  border-radius: 8px;
+  max-width: 48%;
+  cursor: pointer;
+}
+#noteInfo {
+  flex-wrap: wrap;
+}
+#noteName,
+#noteBody,
+#printPage h1,
+#printPage > div {
+  font-family: var(--note-font, sans-serif);
+}
+@media (max-height: 510px) {
+  .destinations svg {
+    width: 48px;
+    height: 42px;
+  }
+}

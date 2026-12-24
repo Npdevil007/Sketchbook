@@ -32,6 +32,10 @@ public class MainActivity extends Activity {
                 String url = req.getUrl().toString();
                 if (url.startsWith(ROOT)) {
                     String asset = url.substring(ROOT.length());
+                    if (asset.equals("fonts/Kalam.ttf")) {
+                        try { return new WebResourceResponse("font/ttf", null, getAssets().open(asset)); }
+                        catch (IOException ignored) {}
+                    }
                     if (asset.matches("[a-zA-Z0-9]+[.](js|html|css|png|webmanifest)")) {
                         String mime = asset.endsWith(".js") ? "application/javascript" :
                             asset.endsWith(".css") ? "text/css" :
@@ -72,9 +76,12 @@ public class MainActivity extends Activity {
     }
 
     public class Exporter {
-        @JavascriptInterface public void savePdf(String title, String body) {
+        @JavascriptInterface public void savePdf(String title, String body, String font) {
             try {
-                NotePdf.write(pending, title, body);
+                android.graphics.Typeface face = "Kalam".equals(font)
+                    ? android.graphics.Typeface.createFromAsset(getAssets(), "fonts/Kalam.ttf")
+                    : android.graphics.Typeface.create(font, android.graphics.Typeface.NORMAL);
+                NotePdf.write(pending, title, body, face);
                 chooseFile(title.replace('/', '-') + ".pdf", "application/pdf");
             } catch (Exception e) {
                 message("Could not prepare PDF");

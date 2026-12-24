@@ -50,6 +50,7 @@ Run `android/build.sh` from Linux with Java 17+, zip, Android SDK platform 35 an
 
 Each edit gets a new patch version, Android version code, archived APK and matching Git tag. The build script refuses to overwrite archived installers. Sketchbook.apk points to the latest build.
 
+- [V1.0.6](downloads/Sketchbook-V1.0.6.apk) adds illustrated home icons and a font menu at the bottom of Notes. Select Sans, Serif, Monospace or Kalam. Each note remembers its font and uses it for PDF export.
 - [V1.0.5](downloads/Sketchbook-V1.0.5.apk) adds the Sketch / Roughbook and Notes home screen, local text notes and PDF export.
 - [V1.0.4](downloads/Sketchbook-V1.0.4.apk) introduces a green launch screen with a bouncing Sketchbook logo and fading waves. The animation respects reduced motion settings.
 - [V1.0.3](downloads/Sketchbook-V1.0.3.apk) adds object selection, transforms and layers.
@@ -64,3 +65,7 @@ Choose **Select** and tap a shape, or open **Layers** and tap its name. Drag the
 Each shape, line, text entry, pen stroke and eraser mark has its own layer. Eraser marks are white strokes and stay in place when you move the objects below them. The top row paints last. Use the arrows to reorder layers or **Hide** to temporarily remove one from view and exports.
 
 Check at least two visible layers and tap **Merge selected**. The merged layer takes the highest selected position and transforms as a single object. Use **Undo** to reverse the merge. Selection frames and handles are excluded from PNGs.
+
+## Fonts
+
+[Kalam](https://github.com/google/fonts/tree/main/ofl/kalam) is bundled for offline use under the [SIL Open Font License](fonts/Kalam-OFL.txt). The remaining choices use system fonts.

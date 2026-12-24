@@ -24,16 +24,55 @@
         <h1>Sketchbook</h1>
         <div class="destinations">
           <button id="goSketch">
-            <svg viewBox="0 0 24 24">
+            <svg aria-hidden="true" viewBox="0 0 80 72">
+              <path d="M4 66c10-8 13 6 25-2s15 4 23-2" opacity=".65" />
               <path
-                d="M4 16 16 4Q18 2 20 4T20 8L8 20 3 21Z M14 6L18 10 M13 20H21"
+                d="M75 45 66 37 54 21Q48 14 40 18L22 27Q17 30 21 35L29 44Q33 46 37 41L31 33 43 30"
+                fill="currentColor"
+                fill-opacity=".06"
               />
+              <path
+                d="M17 47 52 4Q56 0 61 5T63 12L28 54 12 61Z"
+                fill="white"
+                fill-opacity=".55"
+              />
+              <path d="M48 9l11 9M17 47l11 7M15 55l4 3M24 47l15-18" />
+              <path
+                d="M55 39Q48 37 44 31C40 25 32 29 34 36L41 47Q44 54 56 56L65 64 77 48"
+                fill="#cefaac"
+              />
+              <path d="M33 47q1 8 9 6l4-3M43 54q2 7 11 2M60 61l12-17" />
             </svg>
             <b>Sketch / Roughbook</b><span>Draw and export PNG</span>
           </button>
           <button id="goNotes">
-            <svg viewBox="0 0 24 24">
-              <path d="M5 3H15L20 8V21H5Z M15 3V8H20 M9 12H16 M9 16H14" />
+            <svg aria-hidden="true" viewBox="0 0 80 72">
+              <rect
+                x="12"
+                y="9"
+                width="45"
+                height="56"
+                rx="5"
+                fill="currentColor"
+                fill-opacity=".07"
+              />
+              <path
+                d="M22 9v56M7 19h10M7 30h10M7 41h10M7 52h10M29 21h20M29 30h14M29 39h8"
+              />
+              <g transform="rotate(31 56 35)">
+                <rect
+                  x="51"
+                  y="4"
+                  width="10"
+                  height="46"
+                  rx="3"
+                  fill="white"
+                  fill-opacity=".6"
+                />
+                <path
+                  d="M51 50l5 13 5-13M51 13h10M51 43h10M56 22v21M61 12h5v16"
+                />
+              </g>
             </svg>
             <b>Notes</b><span>Write and export PDF</span>
           </button>
@@ -70,6 +109,12 @@
           dir="auto"
         ></textarea>
         <div id="noteInfo">
+          <select id="noteFont" aria-label="Note font">
+            <option value="sans-serif">Sans</option>
+            <option value="serif">Serif</option>
+            <option value="monospace">Monospace</option>
+            <option value="Kalam">Kalam (Pen)</option>
+          </select>
           <span id="noteStatus" role="status"></span
           ><span id="wordCount"></span>
         </div>

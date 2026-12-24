@@ -16,20 +16,20 @@ final class NotePdf {
     private static final int WIDTH = 595, HEIGHT = 842, MARGIN = 52;
     private static final int TEXT_WIDTH = WIDTH - 2 * MARGIN;
 
-    private static StaticLayout layout(String text, boolean heading) {
+    private static StaticLayout layout(String text, boolean heading, Typeface face) {
         TextPaint paint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
         paint.setColor(heading ? 0xff163f39 : 0xff172527);
         paint.setTextSize(heading ? 22 : 12);
-        if (heading) paint.setTypeface(Typeface.DEFAULT_BOLD);
+        paint.setTypeface(heading ? Typeface.create(face, Typeface.BOLD) : face);
         return StaticLayout.Builder.obtain(text, 0, text.length(), paint, TEXT_WIDTH)
             .setAlignment(Layout.Alignment.ALIGN_NORMAL)
             .setLineSpacing(heading ? 2 : 4, 1)
             .build();
     }
 
-    static void write(File file, String title, String text) throws IOException {
-        StaticLayout head = layout(title, true);
-        StaticLayout body = layout(text, false);
+    static void write(File file, String title, String text, Typeface face) throws IOException {
+        StaticLayout head = layout(title, true, face);
+        StaticLayout body = layout(text, false, face);
         Paint number = new Paint(Paint.ANTI_ALIAS_FLAG);
         number.setColor(0xff617773);
         number.setTextSize(10);

@@ -1,4 +1,4 @@
-const nameKey = "sketchbook-v7";
+const nameKey = "sketchbook-v8";
 self.oninstall = (e) =>
   e.waitUntil(
     caches
@@ -15,6 +15,7 @@ self.oninstall = (e) =>
           "library.js",
           "notes.js",
           "notes.css",
+          "fonts/Kalam.ttf",
           "app.webmanifest",
           "icon192.png",
           "icon512.png",

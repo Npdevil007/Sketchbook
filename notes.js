@@ -28,6 +28,7 @@ goNotes.onclick = () => showScreen(noteScreen);
 goSketch.onclick = () => showScreen(sketchScreen);
 function updateNoteMode() {
   const reading = noteTheme.value === "reading";
+  noteFont.disabled = reading;
   noteBody.readOnly = noteName.readOnly = reading;
   newNote.hidden = deleteNote.hidden = reading;
 }
@@ -69,6 +70,9 @@ function openNote(key) {
   const note = notes.get(key);
   noteName.value = note.title;
   noteBody.value = note.body;
+  noteFont.value = note.font || "sans-serif";
+  if (!noteFont.value) noteFont.selectedIndex = 0;
+  applyFont();
   noteBody.scrollTop = 0;
   noteList.replaceChildren();
   for (const [id, item] of notes)
@@ -85,6 +89,7 @@ function saveNote() {
   const note = notes.get(activeNote);
   note.title = noteName.value;
   note.body = noteBody.value;
+  note.font = noteFont.value;
   note.time = Date.now();
   noteList.selectedOptions[0].textContent = displayTitle(note);
   countWords();
@@ -115,7 +120,7 @@ deleteNote.onclick = () => {
 pdfSave.onclick = () => {
   const title = noteName.value.trim() || "Untitled note";
   if (window.SketchAndroid) {
-    window.SketchAndroid.savePdf(title, noteBody.value);
+    window.SketchAndroid.savePdf(title, noteBody.value, noteFont.value);
     return;
   }
   printPage.firstElementChild.textContent = title;
@@ -124,4 +129,12 @@ pdfSave.onclick = () => {
   document.title = title;
   window.print();
   document.title = previous;
+};
+
+function applyFont() {
+  document.documentElement.style.setProperty("--note-font", noteFont.value);
+}
+noteFont.onchange = () => {
+  applyFont();
+  saveNote();
 };
