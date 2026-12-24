@@ -50,7 +50,7 @@ Run `android/build.sh` from Linux with Java 17+, zip, Android SDK platform 35 an
 
 Each edit gets a new patch version, Android version code, archived APK and matching Git tag. The build script refuses to overwrite archived installers. Sketchbook.apk points to the latest build.
 
-- [V1.0.6](downloads/Sketchbook-V1.0.6.apk) adds illustrated home icons and a font menu at the bottom of Notes. Select Sans, Serif, Monospace or Kalam. Each note remembers its font and uses it for PDF export.
+- [V1.0.6](downloads/Sketchbook-V1.0.6.apk) adds a minimalist home screen with a NOOBNOT signature, illustrated icons and a font menu at the bottom of Notes. Select Sans, Serif, Monospace or Kalam. Each note remembers its font and uses it for PDF export.
 - [V1.0.5](downloads/Sketchbook-V1.0.5.apk) adds the Sketch / Roughbook and Notes home screen, local text notes and PDF export.
 - [V1.0.4](downloads/Sketchbook-V1.0.4.apk) introduces a green launch screen with a bouncing Sketchbook logo and fading waves. The animation respects reduced motion settings.
 - [V1.0.3](downloads/Sketchbook-V1.0.3.apk) adds object selection, transforms and layers.
