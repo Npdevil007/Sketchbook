@@ -1,4 +1,4 @@
-const nameKey = "sketchbook-v2";
+const nameKey = "sketchbook-v3";
 self.oninstall = (e) =>
   e.waitUntil(
     caches
@@ -10,6 +10,7 @@ self.oninstall = (e) =>
           "style.css",
           "drawing.js",
           "tools.js",
+          "shapes.js",
           "library.js",
           "app.webmanifest",
           "icon192.png",
@@ -20,6 +21,9 @@ self.oninstall = (e) =>
 self.onfetch = (e) => {
   if (e.request.method === "GET")
     e.respondWith(
-      caches.match(e.request).then((response) => response || fetch(e.request)),
+      caches
+        .open(nameKey)
+        .then((cache) => cache.match(e.request))
+        .then((response) => response || fetch(e.request)),
     );
 };

@@ -256,3 +256,33 @@ article button:last-child {
     margin: 4px;
   }
 }
+#picker aside {
+  justify-content: space-between;
+}
+#choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(88px, 1fr));
+  gap: 6px;
+  margin-top: 12px;
+}
+#choices button {
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  grid-template-rows: 38px auto;
+  border: 1px solid #c9dcd5;
+  font-size: 12px;
+  padding: 7px 2px;
+}
+#choices svg {
+  stroke-width: 7;
+}
+#solid {
+  accent-color: #196b59;
+  width: 18px;
+  height: 18px;
+}
+#picker {
+  padding: 14px;
+  max-height: 92dvh;
+}

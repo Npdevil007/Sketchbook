@@ -4,7 +4,7 @@ cd "$(dirname "$0")/.."
 : "${ANDROID_JAR:?}" "${BUILD_TOOLS:?}" "${KEYSTORE:?}" "${KS_PASS:?}"
 work=$(mktemp -d)
 mkdir -p "$work"/{classes,assets,res/drawable-nodpi}
-cp index.html style.css drawing.js library.js tools.js icon*.png app.webmanifest "$work/assets/"
+cp index.html style.css drawing.js library.js tools.js shapes.js icon*.png app.webmanifest "$work/assets/"
 cp icon192.png "$work/res/drawable-nodpi/icon.png"
 if [ -n "${ECJ:-}" ]; then
   java -jar "$ECJ" -1.8 -proc:none -classpath "$ANDROID_JAR" -d "$work/classes" android/MainActivity.java
@@ -16,7 +16,11 @@ fi
 zip -jq "$work/raw.apk" "$work/classes.dex"
 "$BUILD_TOOLS/zipalign" -f 4 "$work/raw.apk" "$work/aligned.apk"
 out=downloads/Sketchbook.apk
+version=$(sed -n 's/.*android:versionName="\([^"]*\)".*/\1/p' android/AndroidManifest.xml)
+release="downloads/Sketchbook-V$version.apk"
+test -n "$version" && test ! -e "$release" || { echo "Choose a new version before building"; exit 1; }
 "$BUILD_TOOLS/apksigner" sign --v4-signing-enabled false --ks "$KEYSTORE" --ks-pass env:KS_PASS --out "$out" "$work/aligned.apk"
 "$BUILD_TOOLS/apksigner" verify --verbose "$out"
 "$BUILD_TOOLS/aapt" dump badging "$out" | head -12
-sha256sum "$out" > "$out.sha256"
+cp "$out" "$release"
+sha256sum downloads/*.apk > "$out.sha256"

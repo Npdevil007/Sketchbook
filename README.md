@@ -2,13 +2,13 @@
 
 ## Install on Android
 
-[Download Sketchbook 1.0 APK](https://github.com/Npdevil007/Sketchbook/raw/refs/heads/main/downloads/Sketchbook.apk) while signed into GitHub with repository access. Open the downloaded APK and tap Install. Android may ask you to allow installation from that browser or file manager. You can turn that permission off again afterward.
+[Download latest Sketchbook APK](https://github.com/Npdevil007/Sketchbook/raw/refs/heads/main/downloads/Sketchbook.apk) while signed into GitHub with repository access. Open the downloaded APK and tap Install. Android may ask you to allow installation from that browser or file manager. You can turn that permission off again afterward.
 
 Requires Android 8 or later with an up-to-date Android System WebView. The app bundles the editor locally and requests no internet or storage permissions. Save PNG opens the Android document picker. App drawings are stored separately from browser drawings. Export your images before uninstalling or clearing app data.
 
 ### Android builds
 
-Run `android/build.sh` from Linux with Java 17+, zip, Android SDK platform 35 and Build Tools 35. Set ANDROID_JAR to the platform android.jar, BUILD_TOOLS to the build tools directory, KEYSTORE to your private single-key signing store and KS_PASS to its password. Optionally set ECJ to an Eclipse compiler jar instead of using javac. Keep signing credentials outside Git. To ship an update, increment versionCode in android/AndroidManifest.xml and use the original signing key. Check the APK with `sha256sum -c downloads/Sketchbook.apk.sha256`.
+Run `android/build.sh` from Linux with Java 17+, zip, Android SDK platform 35 and Build Tools 35. Set ANDROID_JAR to the platform android.jar, BUILD_TOOLS to the build tools directory, KEYSTORE to your private single-key signing store and KS_PASS to its password. Optionally set ECJ to an Eclipse compiler jar instead of using javac. Keep signing credentials outside Git. To ship an update, increment both versionName and versionCode in android/AndroidManifest.xml and use the original signing key. Check the APK with `sha256sum -c downloads/Sketchbook.apk.sha256`.
 
 
 A standalone drawing app for touch, mouse and stylus. No account, build step or external dependencies are required.
@@ -40,3 +40,10 @@ Drawings and edit history stay in IndexedDB in this browser profile at this addr
 - app.webmanifest, icons and sw.js enable installation and offline use.
 
 When updating cached assets, change the cache version in sw.js.
+
+## Versions
+
+Each edit gets a new patch version, Android version code, archived APK and matching Git tag. The build script refuses to overwrite archived installers. Sketchbook.apk points to the latest build.
+
+- [V1.0.1](downloads/Sketchbook-V1.0.1.apk) adds 18 shapes. Open Shapes, choose outline or solid fill, pick a shape and drag diagonally. Circles and squares use the shorter side of the drag.
+- [V1.0.0](downloads/Sketchbook-V1.0.0.apk) is the original Android 1.0 release.

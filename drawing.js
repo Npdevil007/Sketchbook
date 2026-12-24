@@ -5,6 +5,10 @@ const ctx = board.getContext("2d"),
 let mode, stroke, anchor;
 function select(tool) {
   mode = tool;
+  if (picker.open) picker.close();
+  shapeButton.setAttribute("aria-pressed", Boolean(shapes[mode]));
+  shapeButton.textContent = (shapes[mode]?.[0] || "Shapes") + " ▾";
+  sizes[mode] ??= 5;
   document
     .querySelectorAll("[data-mode]")
     .forEach((b) => b.setAttribute("aria-pressed", b.dataset.mode === mode));
@@ -12,14 +16,18 @@ function select(tool) {
   widthSlider.value = sizes[mode];
   readout.value = sizes[mode] + " px";
   board.style.cursor = mode === "text" ? "text" : "crosshair";
-  hint.textContent = {
-    line: "Drag to draw a line.",
-    box: "Drag to draw a rectangle.",
-    oval: "Drag to draw an ellipse.",
-    pen: "Draw with your finger, mouse or stylus.",
-    erase: "Drag over marks or text to erase them.",
-    text: "Tap the page where you want your text to start.",
-  }[mode];
+  hint.textContent =
+    {
+      line: "Drag to draw a line.",
+      box: "Drag to draw a rectangle.",
+      oval: "Drag to draw an ellipse.",
+      pen: "Draw with your finger, mouse or stylus.",
+      erase: "Drag over marks or text to erase them.",
+      text: "Tap the page where you want your text to start.",
+    }[mode] ??
+    "Drag diagonally to draw " +
+      shapes[mode][0].toLowerCase() +
+      (solid.checked ? " with solid fill." : ".");
 }
 document
   .querySelectorAll("[data-mode]")
@@ -54,22 +62,10 @@ function paint(a) {
   ctx.lineWidth = a.size;
   ctx.lineCap = ctx.lineJoin = "round";
   ctx.beginPath();
-  if (["line", "box", "oval"].includes(a.mode)) {
-    const [u, v] = a.points.at(-1);
-    if (a.mode === "box") ctx.rect(x, y, u - x, v - y);
-    if (a.mode === "oval")
-      ctx.ellipse(
-        (x + u) / 2,
-        (y + v) / 2,
-        Math.abs(x - u) / 2,
-        Math.abs(y - v) / 2,
-        0,
-        Math.PI * 2,
-      );
-    if (a.mode === "line") {
-      ctx.moveTo(x, y);
-      ctx.lineTo(u, v);
-    }
+  if (shapes[a.mode]) return drawShape(a);
+  if (a.mode === "line") {
+    ctx.moveTo(x, y);
+    ctx.lineTo(...a.points.at(-1));
     ctx.stroke();
     return;
   }
@@ -139,6 +135,7 @@ board.onpointerdown = (e) => {
   const a = {
     mode,
     size: sizes[mode],
+    solid: solid.checked,
     color: mode === "erase" ? "white" : ink.value,
     points: [point(e)],
   };
@@ -159,7 +156,7 @@ board.onpointerdown = (e) => {
 board.onpointermove = (e) => {
   if (stroke?.id !== e.pointerId) return;
   const p = point(e);
-  if (["line", "box", "oval"].includes(stroke.mode)) {
+  if (stroke.mode === "line" || shapes[stroke.mode]) {
     stroke.points[1] = p;
     refresh();
     paint(stroke);
@@ -170,6 +167,15 @@ board.onpointermove = (e) => {
 };
 board.onlostpointercapture = (e) => {
   if (stroke?.id !== e.pointerId) return;
+  if (
+    shapes[stroke.mode] &&
+    (stroke.points.length < 2 ||
+      stroke.points[0].some((n, i) => n === stroke.points[1][i]))
+  ) {
+    stroke = null;
+    refresh();
+    return;
+  }
   commit(stroke);
   stroke = null;
 };
@@ -191,6 +197,7 @@ save.onclick = () => {
   const a = document.createElement("a");
   a.download = (titleField.value.trim() || "sketch") + ".png";
   a.href = board.toDataURL();
-  if (window.SketchAndroid) return window.SketchAndroid.save(a.download, a.href.split(",")[1]);
+  if (window.SketchAndroid)
+    return window.SketchAndroid.save(a.download, a.href.split(",")[1]);
   a.click();
 };
