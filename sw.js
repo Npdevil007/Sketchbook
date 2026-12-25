@@ -1,4 +1,4 @@
-const nameKey = "sketchbook-v8b";
+const nameKey = "sketchbook-v9";
 self.oninstall = (e) =>
   e.waitUntil(
     caches

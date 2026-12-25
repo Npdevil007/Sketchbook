@@ -8,7 +8,7 @@ body {
     #eaf0ec;
   color: #193b36;
   font: 14px system-ui;
-  height: 100dvh;
+  height: 100svh;
   display: flex;
   flex-direction: column;
 }
@@ -29,7 +29,7 @@ header {
   flex-wrap: wrap;
 }
 strong {
-  font: italic bold 24px Georgia;
+  font: italic bold var(--type-4) Georgia;
   letter-spacing: -1px;
   margin-right: auto;
 }
@@ -74,7 +74,7 @@ button[aria-pressed="true"],
 }
 #sync {
   color: #bbdcd0;
-  font-size: 12px;
+  font-size: var(--type-1);
   margin-right: auto;
 }
 section {
@@ -144,7 +144,7 @@ footer {
   justify-content: space-between;
   padding: 0 3vw 10px;
   color: #47635c;
-  font-size: 12px;
+  font-size: var(--type-1);
 }
 dialog {
   border: 0;
@@ -190,7 +190,7 @@ article img {
 }
 article button:last-child {
   color: #ad4634;
-  font-size: 12px;
+  font-size: var(--type-1);
 }
 #closeGallery {
   margin-left: auto;
@@ -206,13 +206,13 @@ article button:last-child {
     padding: 8px;
   }
   strong {
-    font-size: 19px;
+    font-size: var(--type-3);
   }
   #titleField {
     order: 5;
     width: 48%;
     padding: 5px;
-    font-size: 16px;
+    font-size: var(--type-3);
   }
   #sync {
     order: 6;
@@ -231,7 +231,7 @@ article button:last-child {
     width: 66px;
   }
   footer {
-    font-size: 11px;
+    font-size: var(--type-1);
   }
   #dims {
     display: none;
@@ -271,7 +271,7 @@ article button:last-child {
   align-items: center;
   grid-template-rows: 38px auto;
   border: 1px solid #c9dcd5;
-  font-size: 12px;
+  font-size: var(--type-1);
   padding: 7px 2px;
 }
 #choices svg {
@@ -284,7 +284,7 @@ article button:last-child {
 }
 #picker {
   padding: 14px;
-  max-height: 92dvh;
+  max-height: 92svh;
 }
 
 #appearance {
@@ -304,7 +304,7 @@ article button:last-child {
   #appearance {
     order: 7;
     padding: 4px;
-    font-size: 13px;
+    font-size: var(--type-1);
   }
   #titleField {
     width: 37%;
@@ -381,7 +381,7 @@ article button:last-child {
   border-top: 1px solid #829a9044;
   padding: 2px;
   gap: 3px;
-  font-size: 12px;
+  font-size: var(--type-1);
 }
 #editBar button {
   padding: 7px;
@@ -400,10 +400,10 @@ article button:last-child {
   gap: 2px;
 }
 #layerPanel p {
-  font-size: 13px;
+  font-size: var(--type-1);
 }
 #layerRows {
-  max-height: 55dvh;
+  max-height: 55svh;
   overflow: auto;
 }
 .layerRow {
@@ -415,7 +415,7 @@ article button:last-child {
 }
 .layerRow button {
   padding: 9px;
-  font-size: 13px;
+  font-size: var(--type-1);
 }
 .layerName {
   flex: 1;
@@ -444,7 +444,7 @@ article button:last-child {
   animation:pop .76s both;
 }
 #launch span {
-  font:italic bold 36px Georgia, serif;
+  font:italic bold var(--type-5) Georgia, serif;
   letter-spacing:-1px;color:#f1ffdf;position:relative;top:94px;
   animation:reveal .48s .32s both;
 }
@@ -475,4 +475,24 @@ article button:last-child {
   #launch{transition:none}
   #launch > *{animation:none}
   #launch i{display:none}
+}
+
+:root {
+  --type-1: .8125rem;
+  --type-2: .875rem;
+  --type-3: 1rem;
+  --type-4: 1.375rem;
+  --type-5: clamp(1.875rem, 5vw, 3.5rem);
+}
+body { overflow-wrap: anywhere; }
+:where(h1,h2) { font-size: var(--type-5); }
+:where(h3) { font-size: var(--type-4); }
+:where(small) { font-size: var(--type-1); }
+button, summary, [role="button"], .btn { white-space: nowrap; }
+:where(:focus-visible) { outline: 3px solid currentColor; outline-offset: 3px; }
+code, kbd, samp, pre { font-family: "Consolas", "Liberation Mono", monospace; font-variant-numeric: slashed-zero; }
+pre { white-space: pre-wrap; }
+blockquote, q { hanging-punctuation: first last; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
